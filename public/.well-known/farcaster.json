@@ -7,11 +7,11 @@
   "frame": {
     "version": "1",
     "name": "CreatorTipStream",
-    "homeUrl": "https://creatortipstream.com",
+    "homeUrl": "https://app-318b1827-yq37.vercel.app",
     "iconUrl": "https://creatortipstream.com/icon.png",
     "splashImageUrl": "https://creatortipstream.com/splash.png",
     "splashBackgroundColor": "#0a1929",
-    "webhookUrl": "https://creatortipstream.com/api/webhook",
+    "webhookUrl": "https://app-318b1827-yq37.vercel.app/api/webhook",
     "subtitle": "Crypto Tip Jar for Live Streams",
     "description": "Enables Farcaster creators to receive crypto-native tips during live streams using x402 payments on Base",
     "screenshotUrls": [
@@ -20,7 +20,13 @@
       "https://creatortipstream.com/screenshot3.png"
     ],
     "primaryCategory": "social",
-    "tags": ["tipping", "livestream", "creator", "base", "x402"],
+    "tags": [
+      "tipping",
+      "livestream",
+      "creator",
+      "base",
+      "x402"
+    ],
     "heroImageUrl": "https://creatortipstream.com/hero.png",
     "tagline": "Tip creators instantly during live streams",
     "ogTitle": "CreatorTipStream - Crypto Tip Jar",

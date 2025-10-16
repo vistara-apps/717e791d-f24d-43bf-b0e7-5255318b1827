@@ -1,0 +1,14 @@
+{
+  "name": "CreatorTipStream",
+  "description": "CreatorTipStream is a Base Mini App built with Zara.",
+  "image": "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=OG",
+  "external_url": "https://717e791d-f24d-43bf-b0e7-5255318b1827.vercel.app",
+  "properties": {
+    "app": {
+      "name": "CreatorTipStream",
+      "description": "CreatorTipStream is a Base Mini App built with Zara.",
+      "url": "https://717e791d-f24d-43bf-b0e7-5255318b1827.vercel.app",
+      "icon": "https://0co.to/images/zara-2.png"
+    }
+  }
+}
