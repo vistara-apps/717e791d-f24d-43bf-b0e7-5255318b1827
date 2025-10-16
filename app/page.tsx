@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { ConnectWallet } from './components/ConnectWallet';
+import { ThemeToggle } from './components/ThemeToggle';
 import { LiveStreamCard } from './components/LiveStreamCard';
 import { CreatorDashboard } from './components/CreatorDashboard';
 import { TipInterface } from './components/TipInterface';
@@ -41,7 +42,10 @@ export default function Home() {
                 <p className="text-xs text-fg/60">Powered by Base & x402</p>
               </div>
             </div>
-            <ConnectWallet />
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
+              <ConnectWallet />
+            </div>
           </div>
         </div>
       </header>
