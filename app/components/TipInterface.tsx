@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { X, Zap, Send } from 'lucide-react';
+import { X, Zap, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { useX402Payment } from '../hooks/useX402Payment';
 
 interface TipInterfaceProps {
   streamId: string;
@@ -10,18 +11,37 @@ interface TipInterfaceProps {
 
 const TIP_AMOUNTS = [100, 500, 1000, 5000];
 
-export function TipInterface({ onClose }: TipInterfaceProps) {
+// Creator wallet address (replace with actual creator address or use dynamic routing)
+const CREATOR_ADDRESS = '0x742d35Cc6634C0532925a3b844Bc454e4438f44e';
+
+export function TipInterface({ streamId, onClose }: TipInterfaceProps) {
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
   const [customAmount, setCustomAmount] = useState('');
   const [message, setMessage] = useState('');
-  const [isSending, setIsSending] = useState(false);
+  
+  const { sendPayment, isProcessing, error, txHash, isConnected } = useX402Payment();
 
   const handleSendTip = async () => {
-    setIsSending(true);
-    // Simulate transaction
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    setIsSending(false);
-    onClose();
+    if (!isConnected) {
+      return;
+    }
+
+    try {
+      await sendPayment({
+        recipientAddress: CREATOR_ADDRESS,
+        amountUsdc: tipAmount,
+        metadata: {
+          streamId,
+          message,
+        },
+      });
+
+      // Wait a bit to show success message
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      onClose();
+    } catch (err) {
+      console.error('Tip error:', err);
+    }
   };
 
   const tipAmount = selectedAmount || parseInt(customAmount) || 0;
@@ -124,16 +144,47 @@ export function TipInterface({ onClose }: TipInterfaceProps) {
             </div>
           )}
 
+          {/* Error Message */}
+          {error && (
+            <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg flex items-center gap-2">
+              <AlertCircle className="w-5 h-5 text-red-500" />
+              <p className="text-sm text-red-500">{error}</p>
+            </div>
+          )}
+
+          {/* Success Message */}
+          {txHash && (
+            <div className="p-4 bg-green-500/10 border border-green-500/20 rounded-lg flex items-center gap-2">
+              <CheckCircle className="w-5 h-5 text-green-500" />
+              <div className="flex-1">
+                <p className="text-sm text-green-500 font-medium">Tip sent successfully!</p>
+                <a 
+                  href={`https://basescan.org/tx/${txHash}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-green-500/70 hover:text-green-500 underline"
+                >
+                  View transaction
+                </a>
+              </div>
+            </div>
+          )}
+
           {/* Send Button */}
           <button
             onClick={handleSendTip}
-            disabled={tipAmount === 0 || isSending}
+            disabled={tipAmount === 0 || isProcessing || !isConnected}
             className="w-full py-3 bg-accent hover:bg-accent/90 disabled:bg-accent/50 disabled:cursor-not-allowed text-white font-medium rounded-lg transition-all duration-200 shadow-card hover:shadow-elevate flex items-center justify-center gap-2"
           >
-            {isSending ? (
+            {isProcessing ? (
               <>
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                 Sending...
+              </>
+            ) : !isConnected ? (
+              <>
+                <Zap className="w-5 h-5" />
+                Connect Wallet to Tip
               </>
             ) : (
               <>
