@@ -8,6 +8,8 @@ A Base Mini App that enables Farcaster creators to receive crypto-native tips du
 - **Frame-Based Streaming**: Embedded live streams and tipping within Farcaster Frames
 - **Supporter Recognition**: Highlights top tippers and active supporters
 - **Social Amplification**: Automatic notifications and easy sharing across Farcaster
+- **Wallet Connect**: Full wallet integration with OnchainKit (Coinbase Wallet, MetaMask, WalletConnect)
+- **Dark/Light Mode**: Theme toggle with smooth transitions and persistent preferences
 
 ## Tech Stack
 
@@ -27,8 +29,12 @@ npm install
 
 2. Set up environment variables:
 ```bash
-NEXT_PUBLIC_ONCHAINKIT_API_KEY=your_api_key_here
+cp .env.example .env.local
 ```
+
+Then update `.env.local` with your actual values:
+- `NEXT_PUBLIC_ONCHAINKIT_API_KEY`: Get from https://portal.cdp.coinbase.com/
+- `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID`: Get from https://cloud.walletconnect.com/
 
 3. Run the development server:
 ```bash
@@ -42,17 +48,37 @@ npm run dev
 ```
 app/
 ├── components/
-│   ├── Providers.tsx          # OnchainKit and React Query providers
-│   ├── ConnectWallet.tsx      # Wallet connection component
+│   ├── Providers.tsx          # Wagmi, OnchainKit and React Query providers
+│   ├── ConnectWallet.tsx      # OnchainKit wallet connection component
+│   ├── ThemeProvider.tsx      # Dark/Light mode theme provider
+│   ├── ThemeToggle.tsx        # Theme toggle button
 │   ├── LiveStreamCard.tsx     # Live stream display card
 │   ├── TipInterface.tsx       # Tipping modal interface
 │   └── CreatorDashboard.tsx   # Creator earnings dashboard
 ├── layout.tsx                 # Root layout with metadata
 ├── page.tsx                   # Main application page
-└── globals.css                # Global styles with Coinbase theme
+└── globals.css                # Global styles with theme support
+lib/
+└── wagmi.ts                   # Wagmi configuration with wallet connectors
 ```
 
 ## Key Features Implementation
+
+### Wallet Connection
+The app uses OnchainKit's wallet components with wagmi for comprehensive wallet support:
+- **Coinbase Wallet**: Smart Wallet with social login
+- **MetaMask**: Browser extension and mobile app
+- **WalletConnect**: Universal protocol for 300+ wallets
+- **Identity Display**: ENS/Basename resolution, avatar, and balance
+- **Wallet Dropdown**: Quick access to wallet settings and disconnect
+
+### Theme System
+Fully implemented dark/light mode with:
+- **Persistent Preferences**: Theme choice saved to localStorage
+- **Smooth Transitions**: Animated theme switching
+- **Optimized Colors**: Carefully chosen palettes for both modes
+- **Glass Morphism**: Theme-aware glassmorphic UI elements
+- **SSR Compatible**: Proper hydration without flash
 
 ### Tipping Flow
 1. Viewer discovers live stream in Farcaster feed
